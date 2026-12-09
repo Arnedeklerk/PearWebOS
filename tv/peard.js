@@ -255,9 +255,10 @@ function file(res, path) {
     });
 }
 
-// Pear's app is a file:// page: its origin is "null" (or file://)
+// Pear's app is a file:// page: its origin is "null" (or file://).
+// webOS 5 gives each app its own file origin: file://org.pearwebos.home-webos
 function allowed(origin) {
-    return origin === 'null' || origin === 'file://' || DEV;
+    return origin === 'null' || origin === 'file://' || /^file:\/\/org\.pearwebos\.home(-webos)?$/.test(origin) || DEV;
 }
 
 function decode(s) {
